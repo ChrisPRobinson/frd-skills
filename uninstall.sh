@@ -28,6 +28,7 @@ SKILL_NAMES=(
     "frd-change"
     "frd-status"
     "frd-discover"
+    "frd-review"
     "expert-review"
     "go-expert"
     "ruby-expert"
@@ -47,6 +48,7 @@ COMMAND_NAMES=(
     "frd-change"
     "frd-status"
     "frd-discover"
+    "frd-review"
 )
 
 safe_remove_symlink() {

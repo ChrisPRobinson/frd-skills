@@ -37,6 +37,7 @@ SKILL_NAMES=(
     "frd-change"
     "frd-status"
     "frd-discover"
+    "frd-review"
     "expert-review"
     "go-expert"
     "ruby-expert"
@@ -56,6 +57,7 @@ COMMAND_NAMES=(
     "frd-change"
     "frd-status"
     "frd-discover"
+    "frd-review"
 )
 
 # ---------------------------------------------------------------------------
@@ -157,6 +159,7 @@ echo "  /frd-execute        - Implement code for each story"
 echo "  /frd-change         - Change an FRD and cascade to Jira"
 echo "  /frd-status         - Show FRD status dashboard"
 echo "  /frd-discover       - Discover repo conventions and tooling"
+echo "  /frd-review         - Review code changes with expert personas"
 echo ""
 echo "Set Jira credentials (for Jira integration):"
 echo "  export JIRA_URL=https://yoursite.atlassian.net"
