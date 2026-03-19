@@ -18,6 +18,7 @@ A **Feature Requirements Document (FRD)** is a lightweight markdown document tha
 | `frd-change` | Change an FRD and cascade updates to Jira plan/issues |
 | `frd-status` | Dashboard showing FRD status, Jira progress, and action items |
 | `frd-discover` | Discover repo conventions, commands, and tooling -- persists to `repo-conventions.json` |
+| `frd-review` | Review code changes (branch diff or PR) using auto-detected expert personas |
 
 ### Expert Personas
 
@@ -56,6 +57,7 @@ Projects can define additional custom expert personas in `CLAUDE.md`, `AGENTS.md
 | `/frd-change` | Change an FRD and cascade to Jira |
 | `/frd-status` | Show the status dashboard |
 | `/frd-discover` | Discover repo conventions and tooling |
+| `/frd-review` | Review code changes with expert personas |
 
 ### Tools
 
@@ -122,8 +124,9 @@ The typical flow is:
 Code implemented per story (subagents -> expert review -> developer review -> PRs)
     |
     v
-/frd-status                    /frd-change FRD-0001
-(check progress)               (modify requirements, sync Jira)
+/frd-status                    /frd-change FRD-0001       /frd-review
+(check progress)               (modify requirements,      (review any branch
+                                sync Jira)                 or PR with experts)
 ```
 
 ### How Execution Works
@@ -179,6 +182,7 @@ frd-skills/
     frd-change/SKILL.md                    # FRD change + Jira sync skill
     frd-status/SKILL.md                    # Status dashboard skill
     frd-discover/SKILL.md                  # Repo discovery skill
+    frd-review/SKILL.md                    # Standalone code review skill
     expert-review/SKILL.md                 # Review orchestrator
     go-expert/SKILL.md                     # Go language expert
     ruby-expert/SKILL.md                   # Ruby language expert
@@ -196,6 +200,7 @@ frd-skills/
     frd-change.md                          # /frd-change command
     frd-status.md                          # /frd-status command
     frd-discover.md                        # /frd-discover command
+    frd-review.md                          # /frd-review command
   tools/
     frd-jira.py                            # Jira CLI tool
     requirements.txt                       # Python dependencies
